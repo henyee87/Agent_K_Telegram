@@ -32,3 +32,5 @@ credentials/
 # Activity logs and conversation history (runtime generated)
 logs/activity/
 logs/history/
+__pycache__/
+*.pyc
