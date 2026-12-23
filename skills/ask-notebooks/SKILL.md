@@ -39,16 +39,22 @@ ruling/guideline/section/date. Preserve those references in your reply.
    ~/.claude/skills/ask-notebooks/ask.py --tags <tag> "<the question>"
    ```
    `ask.py` keyword-routes on its own if you omit `--tags`, but passing the tag
-   you chose is more reliable. It shells out to
-   `nlm cross query "<question>" --tags <tag>`.
+   you chose is more reliable. It asks each matching notebook in a **fresh chat**
+   (`nlm query notebook <id> "<question>" --new-conversation`), so the answer
+   always comes from the notebook's *current* sources, never from an earlier
+   answer in the same chat. The flip side: it has **no memory of previous
+   questions** — for a follow-up, restate the context in the new question.
 3. **Return the answer**, keeping the specific references the model names (ruling
    number, section, date) — those come from the provenance headers and are the
    real citations. NotebookLM's own `[n]` markers point at the merged Markdown
    file, so lead with the named source, not the `[n]`. If nothing relevant comes
    back, say so rather than answering from general knowledge.
 
-Direct equivalent if you prefer the raw CLI:
-`nlm cross query "<question>" --tags <tags>`  (add `--json` for structured output).
+Direct equivalent if you prefer the raw CLI (one notebook, fresh chat):
+`nlm query notebook <notebook-id> "<question>" --new-conversation`.
+**Don't use `nlm cross query`**: it always continues the notebook's existing chat,
+and on 2026-12-17 it answered "As listed earlier" with superseded e-Invoice
+guideline versions after the notebook had been updated.
 
 ## Where this can run
 
