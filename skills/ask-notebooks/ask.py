@@ -131,8 +131,18 @@ def resolve_targets(tags, notebooks, all_):
     return [(i, t) for i, t in live if tagged.get(i, set()) & set(tags)]
 
 
+# Replaced Public Rulings stay in the Income Tax notebook, because they can still govern
+# earlier years of assessment, with a note saying which ruling replaced them. Asked for a
+# short answer, the notebook left that note out (2 of 10 test questions, 2026-12-29).
+STATUS_RULE = (
+    "(Instruction: if a ruling, guideline or other document named in this question or used in "
+    "your answer is marked in the sources as replaced or superseded, say so in the first sentence "
+    "and name the latest replacement, even in a short answer. Otherwise do not mention this. "
+    "Answer in the language of the question above.)")
+
+
 def query_cmd(nb_id, question):
-    return ["nlm", "query", "notebook", nb_id, question, "--new-conversation",
+    return ["nlm", "query", "notebook", nb_id, f"{question}\n\n{STATUS_RULE}", "--new-conversation",
             "--json", "--timeout", str(QUERY_TIMEOUT)]
 
 

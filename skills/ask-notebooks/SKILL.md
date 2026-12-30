@@ -22,6 +22,13 @@ comment are archived + indexed but never loaded into a notebook, so anything a
 notebook returns is final/in-force. (Note: historical *dialogue minutes* may
 still discuss draft rulings — that's commentary, not authority.)
 
+**Replaced Public Rulings are still in `income-tax`, labelled.** An old ruling can
+govern earlier years of assessment, so it is kept with a note such as "Public Ruling
+No. 8/2013 was REPLACED by Public Ruling No. 9/2016". `ask.py` adds an instruction to
+every question telling the notebook to say so. **Always pass that warning on**, at the
+top of your reply, and name the replacement. If the question is about the current
+position, ask again about the replacement ruling and answer from that one.
+
 Because each notebook holds many docs, NotebookLM's own `[n]` citation points at
 the merged Markdown file — but every document is prefixed with a provenance line
 (*Source · Topic · Date · Ref · File · URL*), so answers still name the specific
@@ -52,6 +59,7 @@ ruling/guideline/section/date. Preserve those references in your reply.
 
 Direct equivalent if you prefer the raw CLI (one notebook, fresh chat):
 `nlm query notebook <notebook-id> "<question>" --new-conversation`.
+The raw CLI does not add the replaced-ruling instruction, so prefer `ask.py`.
 **Don't use `nlm cross query`**: it always continues the notebook's existing chat,
 and on 2026-12-17 it answered "As listed earlier" with superseded e-Invoice
 guideline versions after the notebook had been updated.
